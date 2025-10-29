@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nike at home - homepage</title>
+  <link rel="stylesheet" href="../external-js-and-css/styles.css">
+  <link rel="stylesheet" href="../css/product-detail-internal-css.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.6.5/lottie.min.js"></script>
+
+</head>
+
+
+<body>
+  <nav class="navbar">
+    <div class="navbar-menu">
+      <!-- Bên trái: menu icon -->
+      <div class="navbar-left">
+        <div class="menu-wrapper">
+          <div id="menu-icon" class="menu-icon"></div>
+          <div class="menu-dropdown">
+            <a href="../Products.html">Products</a>
+            <a href="../about-us.html">About us</a>
+            <a href="../faq.html">FAQ</a>
+            <a href="../recruit.html">Recruitment</a>
+          </div>
+        </div>
+
+        <div class="home-button">
+          <a href="../home-page.html" class="home-button">
+            <img id="home-img" src="../pic/Homepage/home.png" alt="home" >
+          </a>
+        </div>
+      </div>
+    
+      <!-- Ở giữa: logo -->
+      <div class="navbar-center">
+        <div class="nike-logo">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a6/Logo_NIKE.svg" alt="NIKE logo">
+        </div>
+      </div>
+    
+      <!-- Bên phải: login & cart -->
+      <div class="navbar-right">
+        <div class="cart-icon">
+          <a href="../cart.html" class="cart-icon">
+            <img id="cart-img" src="../pic/Homepage/shopping cart.png" alt="shopping cart" >
+          </a>
+        </div>
+
+        <div class="login-wrapper">
+          <div class="login-icon" onclick="toggleDropdown()">
+            <img id="login-img" src="../pic/Homepage/bright pfp.png" alt="Acc" >
+          </div>
+          <div class="login-dropdown">
+            <button onclick="window.location.href='../login.html'">Login</button>
+            <button onclick="window.location.href='../register.html'">Register</button>
+          </div>
+          <div class="user-info-dropdown">
+            <h1 id="user-display-username">Username: ---</h1>
+            <p id="user-display-fullname">Full name: ---</p>
+            <p id="user-display-phone">Phone number: ---</p>
+            <button onclick="logoutUser()">LOG OUT</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  
+  <div class="page-title-bar">
+    <a href="../Products.html" class="back-button">
+      <img id="back-button-img" src="../pic/Product/arrow/arrow.png" alt="Back">
+    </a>
+    <h1 class="page-title">PRODUCTS > Air Jordan 4 RM</h1>
+  </div>
+
+    
+  <section class="product-detail">
+    <!-- Left: Image -->
+    <div class="product-detail-left">
+      <img id="main-product-image" src="../pic/Product/p2/black.png" alt="Product Image">
+    </div>
+  
+    <!-- Right: Info -->
+    <div class="product-detail-right">
+      <h1 class="product-title">Air Jordan 4 RM</h1>
+  
+      <div class="color-options">
+        <button onclick="changeProductImage('../pic/Product/p2/black.png')">
+          <img src="../pic/Product/p2/black.png" alt="Color 1">
+        </button>
+        <button onclick="changeProductImage('../pic/Product/p2/black-gray.png')">
+          <img src="../pic/Product/p2/black-gray.png" alt="Color 2">
+        </button>
+        <button onclick="changeProductImage('../pic/Product/p2/orange-black.png')">
+          <img src="../pic/Product/p2/orange-black.png" alt="Color 3">
+        </button>
+        <button onclick="changeProductImage('../pic/Product/p2/red-black.png')">
+          <img src="../pic/Product/p2/red-black.png" alt="Color 4">
+        </button>
+        <button onclick="changeProductImage('../pic/Product/p2/skintone.png')">
+          <img src="../pic/Product/p2/skintone.png" alt="Color 4">
+        </button>
+      </div>
+  
+      <h1 class="product-price">130 $</h1>
+
+      <button class="add-to-cart">Add to cart</button>
+    </div>
+  </section>
+
+  <script>  
+    document.querySelector('.add-to-cart').addEventListener('click', function() {
+      const colorList = ["black.png", "black-gray.png", "orange-black.png", "red-black.png", "skintone.png"];
+      const imgSrc = document.getElementById("main-product-image").src;
+      const fileName = imgSrc.split('/').pop(); // lấy tên file cuối đường dẫn
+      const indexColor = colorList.indexOf(fileName);
+  
+      const indexItem = 2;
+  
+      addToCart(indexItem, indexColor);
+    });
+  </script>
+  
+
+  <script src="product-detail-js.js"> </script>
+</body>
+</html>

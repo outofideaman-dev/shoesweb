@@ -1,0 +1,294 @@
+body {
+  background-color: #efedef;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  color: #333;
+}
+
+a {
+  text-decoration: none;
+}
+
+
+/* navbar */
+.navbar {
+  position: relative;
+  padding: 12px 0;
+  display: flex;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+.navbar-menu {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  list-style: none;
+  padding: 0 40px;
+  margin: 0;
+}
+
+.navbar-left,
+.navbar-center,
+.navbar-right {
+  display: flex;
+  align-items: center;
+}
+
+.navbar-right,
+.navbar-left {
+  gap: 25px; 
+}
+
+
+.navbar-center {
+  flex: 1;
+  justify-content: center;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+
+
+/* login*/
+.login-icon img {
+  width: 50px;
+  height: 50px;
+  transition: all 0.3s ease;
+}
+
+
+.login-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.user-info-dropdown,
+.login-dropdown {
+  display: none;
+  flex-direction: column; /* xếp dọc */
+  align-items: stretch;
+  position: absolute;
+  top: 60px;
+  right: 20px;
+  background-color: white;
+  border: 1px solid #d8d5db;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  padding: 10px;
+  z-index: 999;
+  width: 250px; 
+}
+
+/* Hiện dropdown khi hover */
+/* .login-wrapper:hover .login-dropdown {
+  display: flex;
+} */
+
+.login-dropdown button {
+  background-color: #333;
+  color: white;
+  padding: 16px 24px;    
+  margin-bottom: 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 20px;     
+  width: 100%;
+  font-weight: bold;
+  line-height: 1.2;
+  text-align: center;
+  transition: background-color 0.2s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+.login-dropdown button:hover {
+  background-color: #555555;
+}
+
+
+.user-info-dropdown h1 {
+  font-size: 30px;
+  margin: 0 0 10px;
+}
+
+.user-info-dropdown p {
+  margin: 4px 0;
+  font-size: 20px;
+  color: #333;
+}
+
+
+
+.user-info-dropdown button {
+  margin-top: 10px;
+  padding: 16px 24px; 
+  font-size: 20px;    
+  width: 100%;
+  background: #000;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.user-info-dropdown button:hover {
+  background: #444;
+}
+
+
+/* nike logo */
+.nike-logo img {
+  height: 50px;
+  width: auto;
+  padding: 4px;
+  transition: transform 0.2s ease;
+}
+
+
+/* home button */
+.home-button img {
+  width: 45px;
+  height: 45px;
+  transition: all 0.3s ease;
+}
+
+
+
+/* cart */
+.cart-icon img {
+  width: 50px;
+  height: 50px;
+  transition: all 0.3s ease;
+}
+
+
+
+/* menu */
+.menu-icon {
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+}
+
+.menu-wrapper {
+  position: relative;
+}
+
+.menu-dropdown {
+  display: none;
+  flex-direction: column;
+  position: absolute;
+  top: 40px;
+  left: 0px;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  padding: 10px;
+  z-index: 999;
+  width: auto;
+}
+
+.menu-dropdown a {
+  font-size: 32px;          
+  padding: 16px 24px; 
+  text-decoration: none;
+  color: #0b0a07;
+  font-weight: bold;
+  border-radius: 6px;
+  line-height: 1.2;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.menu-dropdown a:hover {
+  background-color: #0b0a07;  
+  color: white;              
+}
+
+/* Dropdown animation */
+@keyframes fadeSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.menu-dropdown,
+.login-dropdown {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  display: flex; 
+  flex-direction: column;
+}
+
+.menu-dropdown.active,
+.login-dropdown.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+  animation: fadeSlideDown 0.3s ease forwards;
+}
+
+
+
+nav *,
+.menu-wrapper *,
+.menu-dropdown *,
+.navbar * {
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+
+@media (max-width: 768px) {
+  
+  .login-icon img {
+    width: 30px;
+    height: 30px;
+  }
+  .nike-logo img {
+    height: 33px;
+    width: auto;
+  }
+
+  .cart-icon img {
+    width: 33px;
+    height: 33px;
+  }
+  .home-button img {
+    width: 30px;
+    height: 30px;
+  }
+  .menu-icon {
+    width: 26px;
+    height: 26px;
+  }
+  .menu-dropdown {
+    font-size: 12px;         
+    padding: 8px;
+    gap: 6px;
+  }
+  
+  .menu-dropdown a {
+    padding: 6px 10px;
+  }
+  
+  
+  .menu-dropdown a {
+    border-radius: 6px;
+    font-weight: 500;
+  }
+}
+
+

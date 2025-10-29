@@ -1,0 +1,154 @@
+
+body {
+    margin: 0;
+    overflow-x: hidden;
+  }
+
+.page-title-bar {
+    background-color: black;    
+    width: 100vw;
+    padding: 12px 0;           
+    margin-top: 20px;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+  }
+  
+  .page-title {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    margin-left: 10vw;           
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+
+  .product-detail {
+    display: flex;
+    padding: 1vw 20vw;
+    gap: 40px;
+  }
+  
+  .product-detail-left,
+  .product-detail-right {
+    flex: 1;
+  }
+  
+  .product-detail-left {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .product-detail-left img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    transition: opacity 0.5s ease;
+  }
+  
+  .product-detail-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  
+  .product-title {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin: 0;
+  }
+  
+  .color-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  
+  .color-options button {
+    border: none;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+  }
+  
+  .color-options img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    transition: transform 0.2s;
+  }
+  
+  .color-options button:hover img {
+    transform: scale(1.1);
+  }
+  
+  .product-price {
+    font-size: 2rem;
+    color: #222;
+    font-weight: 600;
+    margin-top: 10px;
+  }
+  
+  .add-to-cart {
+    padding: 12px 24px;
+    background-color: #000;
+    color: #fff;
+    font-size: 1rem;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+  
+  .add-to-cart:hover {
+    background-color: #333;
+  }
+
+  .back-button {
+    display: flex;     
+    align-items: center;  
+  }
+
+  .back-button img {
+    width: 32px;   
+    height: 32px;
+    margin-left: 10vw;
+    margin-right: 10px;
+    cursor: pointer;
+    transition: transform 0.3s;
+  }
+  
+  .back-button img:hover {
+    transform: scale(1.2);
+  }
+  
+
+  
+  @media (max-width: 768px) {
+    .product-detail {
+      flex-direction: column;
+      padding: 20px;
+    }
+  
+    .product-detail-left,
+    .product-detail-right {
+      width: 100%;
+    }
+  
+    .product-detail-left {
+      margin-bottom: 30px;
+    }
+  
+    .product-title {
+      font-size: 2rem;
+    }
+  
+    .product-price {
+      font-size: 1.6rem;
+    }
+  }
