@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nike at home - homepage</title>
+  <link rel="stylesheet" href="external-js-and-css/styles.css">
+  <link rel="stylesheet" href="css/about-us-internal-css.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.6.5/lottie.min.js"></script>
+
+</head>
+
+
+<body>
+  <nav class="navbar">
+    <div class="navbar-menu">
+      <!-- Bên trái: menu icon -->
+      <div class="navbar-left">
+        <div class="menu-wrapper">
+          <div id="menu-icon" class="menu-icon"></div>
+          <div class="menu-dropdown">
+            <a href="Products.html">Products</a>
+            <a href="about-us.html">About us</a>
+            <a href="faq.html">FAQ</a>
+            <a href="recruit.html">Recruitment</a>
+          </div>
+        </div>
+
+        <div class="home-button">
+          <a href="home-page.html" class="home-button">
+            <img id="home-img" src="pic/Homepage/home.png" alt="home" >
+          </a>
+        </div>
+      </div>
+    
+      <!-- Ở giữa: logo -->
+      <div class="navbar-center">
+        <div class="nike-logo">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a6/Logo_NIKE.svg" alt="NIKE logo">
+        </div>
+      </div>
+    
+      <!-- Bên phải: login & cart -->
+      <div class="navbar-right">
+        <div class="cart-icon">
+          <a href="cart.html" class="cart-icon">
+            <img id="cart-img" src="pic/Homepage/shopping cart.png" alt="shopping cart" >
+          </a>
+        </div>
+
+        <div class="login-wrapper">
+          <div class="login-icon" onclick="toggleDropdown()">
+            <img id="login-img" src="pic/Homepage/bright pfp.png" alt="Acc" >
+          </div>  
+          <div class="login-dropdown">
+            <button onclick="window.location.href='login.html'">Login</button>
+            <button onclick="window.location.href='register.html'">Register</button>
+          </div>
+          <div class="user-info-dropdown">
+            <h1 id="user-display-username">Username: ---</h1>
+            <p id="user-display-fullname">Full name: ---</p>
+            <p id="user-display-phone">Phone number: ---</p>
+            <button onclick="logoutUser()">LOG OUT</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  
+  <div class="page-title-bar">
+    <h1 class="page-title">ABOUT US</h1>
+  </div>
+
+  <div class="about-wrapper">
+    <div class="about-image">
+      <img src="pic/About-us/Picture4.png" alt="Nike Side Image">
+    </div>
+  
+    <div class="about-section">
+      <h1>About Nike</h1>
+      <p>Nike was founded in 1964 as Blue Ribbon Sports and officially became Nike, Inc. in 1971. Since then, Nike has grown into the world’s leading sportswear brand, known for innovation, style, and inspiring athletes around the globe.</p>
+  
+      <h1>Our Products</h1>
+      <p>Nike designs and produces products for a wide range of sports including basketball, football, running, training, and more. Popular lines include Air Max, Air Jordan, Mercurial, and ZoomX for runners.</p>
+  
+    </div>
+  </div>
+
+  <section class="ambassadors-speech-wrapper">
+    <div class="ambassadors-speech">
+      <h1>Global Ambassadors</h1>
+      <p>Nike has collaborated with some of the biggest athletes in the world such as Michael Jordan, LeBron James, Cristiano Ronaldo, Serena Williams, and Kylian Mbappé.</p>
+    </div>
+  </section>
+  
+
+
+  
+  <div class="info-container">
+    
+    <div class="map">
+      <iframe 
+        src="https://www.google.com/maps/d/u/0/embed?mid=12U6dlqKUgNoXd-QZ08qUqVGxK_0DUNg&ehbc=2E312F"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+
+    <div class="contact">
+      <h3>Contact Us</h3>
+      <p><strong>Hotline:</strong> 1900 123 456</p>
+      <p><strong>Email:</strong> support@nike.vn</p>
+      <p><strong>Head Office in Vietnam:</strong><br>
+        Nike Vietnam Co., Ltd<br>
+        123 Nguyễn Huệ, Quận 1, TP. Hồ Chí Minh</p>
+    </div>
+  </div>
+
+
+
+
+  <script src="external-js-and-css/external-js.js"> </script>
+</body>
+</html>
+
+

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nike at home - homepage</title>
+  <link rel="stylesheet" href="external-js-and-css/styles.css">
+  <link rel="stylesheet" href="css/regis-login-internal-css.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.6.5/lottie.min.js"></script>
+
+</head>
+
+
+<body>
+  <nav class="navbar">
+    <div class="navbar-menu">
+      <!-- Bên trái: menu icon -->
+      <div class="navbar-left">
+        <div class="menu-wrapper">
+          <div id="menu-icon" class="menu-icon"></div>
+          <div class="menu-dropdown">
+            <a href="Products.html">Products</a>
+            <a href="about-us.html">About us</a>
+            <a href="faq.html">FAQ</a>
+            <a href="recruit.html">Recruitment</a>
+          </div>
+        </div>
+
+        <div class="home-button">
+          <a href="home-page.html" class="home-button">
+            <img id="home-img" src="pic/Homepage/home.png" alt="home" >
+          </a>
+        </div>
+      </div>
+    
+      <!-- Ở giữa: logo -->
+      <div class="navbar-center">
+        <div class="nike-logo">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a6/Logo_NIKE.svg" alt="NIKE logo">
+        </div>
+      </div>
+    
+      <!-- Bên phải: login & cart -->
+      <div class="navbar-right">
+        <div class="cart-icon">
+          <a href="cart.html" class="cart-icon">
+            <img id="cart-img" src="pic/Homepage/shopping cart.png" alt="shopping cart" >
+          </a>
+        </div>
+
+        <div class="login-wrapper">
+          <div class="login-icon" onclick="toggleDropdown()">
+            <img id="login-img" src="pic/Homepage/bright pfp.png" alt="Acc" >
+          </div>  
+          <div class="login-dropdown">
+            <button onclick="window.location.href='login.html'">Login</button>
+            <button onclick="window.location.href='register.html'">Register</button>
+          </div>
+          <div class="user-info-dropdown">
+            <h1 id="user-display-username">Username: ---</h1>
+            <p id="user-display-fullname">Full name: ---</p>
+            <p id="user-display-phone">Phone number: ---</p>
+            <button onclick="logoutUser()">LOG OUT</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  
+  
+  <div class="page-title-bar">
+    <h1 class="page-title">SIGN UP</h1>
+  </div>
+
+
+  <div class="background-content">
+    <div class="background-left">
+      <img src="pic/account-page/Picture2.jpg" alt="Background Image">
+    </div>
+    <div class="background-right">
+      <form id="registerForm">
+        <label>Fullname</label>
+        <input type="text" id="fullname" required>
+
+        <label>Phone number</label>
+        <input type="text" id="phone" required>
+
+        <label>Username</label>
+        <input type="text" id="username" required placeholder="(no space and max 20 characters)">
+
+        <label>Password</label>
+        <input type="password" id="password" required placeholder="(no space and max 20 characters)">
+
+        <button type="submit">Sign Up</button>
+      </form> 
+    </div>
+  </div>
+
+  <script>
+    function getCookie(name) {
+      const value = "; " + document.cookie;
+      const parts = value.split("; " + name + "=");
+      if (parts.length === 2) return parts.pop().split(';').shift();
+    }
+
+    function setCookie(name, value, days = 1) {
+      const expires = new Date(Date.now() + days * 864e5).toUTCString();
+      document.cookie = name + '=' + encodeURIComponent(value) + '; expires=' + expires + '; path=/';
+    }
+
+    function getAccounts() {
+      const data = getCookie("accounts");
+      return data ? JSON.parse(decodeURIComponent(data)) : [];
+    }
+
+    function saveAccount(account) {
+      const accounts = getAccounts();
+      accounts.push(account);
+      setCookie("accounts", JSON.stringify(accounts));
+    }
+
+    document.getElementById("registerForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const fullname = document.getElementById("fullname").value;
+      const phone = document.getElementById("phone").value;
+      const username = document.getElementById("username").value;
+      const password = document.getElementById("password").value;
+
+      const accounts = getAccounts();
+      const usernameExists = accounts.some(acc => acc.username === username);
+      const phoneExists = accounts.some(acc => acc.phone === phone);
+
+      if (/\s/.test(username) || username.length > 20) {
+        alert("Invalid username format.");
+        return;
+      }
+
+      if (/\s/.test(password) || password.length > 20) {
+        alert("Invalid password format.");
+        return;
+      }
+
+      if (usernameExists) {
+        alert("This username is already in use.");
+        return;
+      }
+
+      if (phoneExists) {
+        alert("This phone number is already in use.");
+        return;
+      }
+
+      const account = { fullname, phone, username, password };
+      saveAccount(account);
+      alert("SUCCESS!");
+      this.reset();
+      window.location.href = 'login.html'; 
+    });
+  </script>
+
+
+  <script src="external-js-and-css/external-js.js"> </script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nike at home - homepage</title>
+  <link rel="stylesheet" href="external-js-and-css/styles.css">
+  <link rel="stylesheet" href="css/homepage-internal-css.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.6.5/lottie.min.js"></script>
+</head>
+
+
+<body>
+  <nav class="navbar">
+    <div class="navbar-menu">
+      <!-- Bên trái: menu icon -->
+      <div class="navbar-left">
+        <div class="menu-wrapper">
+          <div id="menu-icon" class="menu-icon"></div>
+          <div class="menu-dropdown">
+            <a href="Products.html">Products</a>
+            <a href="about-us.html">About us</a>
+            <a href="faq.html">FAQ</a>
+            <a href="recruit.html">Recruitment</a>
+          </div>
+        </div>
+
+        <div class="home-button">
+          <a href="#" class="home-button">
+            <img id="home-img" src="pic/Homepage/home.png" alt="home" >
+          </a>
+        </div>
+      </div>
+    
+      <!-- Ở giữa: logo -->
+      <div class="navbar-center">
+        <div class="nike-logo">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a6/Logo_NIKE.svg" alt="NIKE logo">
+        </div>
+      </div>
+    
+      <!-- Bên phải: login & cart -->
+      <div class="navbar-right">
+        <div class="cart-icon">
+          <a href="cart.html" class="cart-icon">
+            <img id="cart-img" src="pic/Homepage/shopping cart.png" alt="shopping cart" >
+          </a>
+        </div>
+
+        <div class="login-wrapper">
+          <div class="login-icon" onclick="toggleDropdown()">
+            <img id="login-img" src="pic/Homepage/bright pfp.png" alt="Acc" >
+          </div>  
+          <div class="login-dropdown">
+            <button onclick="window.location.href='login.html'">Login</button>
+            <button onclick="window.location.href='register.html'">Register</button>
+          </div>
+          <div class="user-info-dropdown">
+            <h1 id="user-display-username">Username: ---</h1>
+            <p id="user-display-fullname">Full name: ---</p>
+            <p id="user-display-phone">Phone number: ---</p>
+            <button onclick="logoutUser()">LOG OUT</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  
+  
+
+  <div alt="hero-picture">
+    <img src="pic/Homepage/Picture9.png" alt="pic" class="background-img" draggable="false">
+  </div>
+
+  <div class="product-promote-section-section">
+    <div class="product-promote-section-left">
+      <video controls autoplay muted loop>
+        <source src="video/Homepage/0422.mp4" type="video/mp4">
+        Trình duyệt của bạn không hỗ trợ video.
+      </video>
+    </div>
+    <div class="product-promote-section-right">
+      <img src="pic/Homepage/grind.png" alt="Ảnh bên phải">
+      <a href="Products.html" class="product-checkout-button">
+        <img id="product-checkout-img" src="pic/Homepage/product_default.png" alt="Button" class="btn-img">
+      </a>
+    </div>
+  </div>
+
+  <div class="recruiting-speech">
+    <img src="pic/Homepage/recuiting_speech.png" alt="recuiting">
+    <a href="recruit.html" class="recruit-button">
+      <img id="recruit-button-img" src="pic/Homepage/recruit_default.png" alt="button" class="btn-img">
+    </a>
+  </div>
+  
+  
+
+  <script src="external-js-and-css/external-js.js"> </script>
+  <script src="js/homepage-internal-js.js"> </script>
+</body>
+</html>
+
+

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nike at home - homepage</title>
+  <link rel="stylesheet" href="external-js-and-css/styles.css">
+  <link rel="stylesheet" href="css/recruit-internal.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.6.5/lottie.min.js"></script>
+
+</head>
+
+
+<body>
+  <nav class="navbar">
+    <div class="navbar-menu">
+      <!-- Bên trái: menu icon -->
+      <div class="navbar-left">
+        <div class="menu-wrapper">
+          <div id="menu-icon" class="menu-icon"></div>
+          <div class="menu-dropdown">
+            <a href="Products.html">Products</a>
+            <a href="about-us.html">About us</a>
+            <a href="faq.html">FAQ</a>
+            <a href="#">Recruitment</a>
+          </div>
+        </div>
+
+        <div class="home-button">
+          <a href="home-page.html" class="home-button">
+            <img id="home-img" src="pic/Homepage/home.png" alt="home" >
+          </a>
+        </div>
+      </div>
+    
+      <!-- Ở giữa: logo -->
+      <div class="navbar-center">
+        <div class="nike-logo">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a6/Logo_NIKE.svg" alt="NIKE logo">
+        </div>
+      </div>
+    
+      <!-- Bên phải: login & cart -->
+      <div class="navbar-right">
+        <div class="cart-icon">
+          <a href="cart.html" class="cart-icon">
+            <img id="cart-img" src="pic/Homepage/shopping cart.png" alt="shopping cart" >
+          </a>
+        </div>
+
+        <div class="login-wrapper">
+          <div class="login-icon" onclick="toggleDropdown()">
+            <img id="login-img" src="pic/Homepage/bright pfp.png" alt="Acc" >
+          </div>  
+          <div class="login-dropdown">
+            <button onclick="window.location.href='login.html'">Login</button>
+            <button onclick="window.location.href='register.html'">Register</button>
+          </div>
+          <div class="user-info-dropdown">
+            <h1 id="user-display-username">Username: ---</h1>
+            <p id="user-display-fullname">Full name: ---</p>
+            <p id="user-display-phone">Phone number: ---</p>
+            <button onclick="logoutUser()">LOG OUT</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  
+  <div class="page-title-bar">
+    <h1 class="page-title">CAREER</h1>
+  </div>
+
+  <div class="careers-wrapper">
+    <img src="pic/recruit/mnt-climbing.jpg" alt="Nike Team" class="careers-img">
+  
+    <div class="careers-text">
+      <section class="careers-intro">
+        <h1>Why Work With Us</h1>
+        <p>At Nike, innovation and passion fuel everything we do. We're building a culture where ideas thrive, people grow, and creativity leads the way.</p>
+      </section>
+  
+      <section class="careers-culture">
+        <h1>Our Culture</h1>
+        <p>We believe in people first. Our culture is built on respect, inclusion, and a relentless drive to empower every voice.</p>
+        <p>At Nike, we champion bold ideas, open collaboration, and the courage to push boundaries — all while supporting each other like family.</p>
+        <p>From morning huddles to innovation brainstorms, our environment is made for those who dare to dream and do.</p>
+      </section>
+    </div>
+  </div>
+
+
+  <!-- Job listings -->
+  <section class="careers-jobs">
+    <div class="title-wrapper">
+        <p class="career-title">OPEN POSITIONS</p>
+    </div>
+      
+
+    <div class="career-container">
+    
+    <a href="mailto:recruitment@nikeathome.vn?subject=Application%20for%20Marketing%20Executive" class="career-card">
+        <img src="pic/recruit/marketing.jpg" class="wrapped-img" alt="marketing-img">
+        <h3>Marketing Executive</h3>
+        <p>Lead and implement digital campaigns to grow our brand in Vietnam and beyond.</p>
+    </a>
+
+    <a href="mailto:recruitment@nikeathome.vn?subject=Application%20for%20Product%20Designer" class="career-card">
+        <img src="pic/recruit/prod-designer.jpg" class="wrapped-img" alt="product-design-img">
+        <h3>Product Designer</h3>
+        <p>Design lifestyle products that blend comfort, function and sustainability.</p>
+    </a>
+
+    <a href="mailto:recruitment@nikeathome.vn?subject=Application%20for%20Customer%20Support%20Specialist" class="career-card">
+        <img src="pic/recruit/customer-serv.jpg" class="wrapped-img" alt="customer-serv-img">
+        <h3>Customer Support Specialist</h3>
+        <p>Deliver world-class service that turns our customers into lifelong fans.</p>
+    </a>
+
+    </div>
+  </section>  
+
+
+  <script src="external-js-and-css/external-js.js"> </script>
+</body>
+</html>

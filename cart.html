@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nike at home - homepage</title>
+  <link rel="stylesheet" href="external-js-and-css/styles.css">
+  <link rel="stylesheet" href="css/cart.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.6.5/lottie.min.js"></script>
+
+</head>
+
+
+<body>
+  <nav class="navbar">
+    <div class="navbar-menu">
+      <!-- Bên trái: menu icon -->
+      <div class="navbar-left">
+        <div class="menu-wrapper">
+          <div id="menu-icon" class="menu-icon"></div>
+          <div class="menu-dropdown">
+            <a href="Products.html">Products</a>
+            <a href="about-us.html">About us</a>
+            <a href="faq.html">FAQ</a>
+            <a href="recruit.html">Recruitment</a>
+          </div>
+        </div>
+
+        <div class="home-button">
+          <a href="home-page.html" class="home-button">
+            <img id="home-img" src="pic/Homepage/home.png" alt="home" >
+          </a>
+        </div>
+      </div>
+    
+      <!-- Ở giữa: logo -->
+      <div class="navbar-center">
+        <div class="nike-logo">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a6/Logo_NIKE.svg" alt="NIKE logo">
+        </div>
+      </div>
+    
+      <!-- Bên phải: login & cart -->
+      <div class="navbar-right">
+        <div class="cart-icon">
+          <a href="cart.html" class="cart-icon">
+            <img id="cart-img" src="pic/Homepage/shopping cart.png" alt="shopping cart" >
+          </a>
+        </div>
+
+        <div class="login-wrapper">
+          <div class="login-icon" onclick="toggleDropdown()">
+            <img id="login-img" src="pic/Homepage/bright pfp.png" alt="Acc" >
+          </div>  
+          <div class="login-dropdown">
+            <button onclick="window.location.href='login.html'">Login</button>
+            <button onclick="window.location.href='register.html'">Register</button>
+          </div>
+          <div class="user-info-dropdown">
+            <h1 id="user-display-username">Username: ---</h1>
+            <p id="user-display-fullname">Full name: ---</p>
+            <p id="user-display-phone">Phone number: ---</p>
+            <button onclick="logoutUser()">LOG OUT</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  
+  <div class="page-title-bar">
+    <a href="Products.html" class="back-button">
+      <img id="back-button-img" src="pic/Product/arrow/arrow.png" alt="Back">
+    </a>
+    <h1 class="page-title">CART</h1>
+  </div>
+
+  <div id="cart-container"></div>
+
+  <script>
+    const prices = [130, 899, 130, 200, 285, 120];
+    const colorList = [
+      ["black.png", "pink-black.png", "red-black.png", "white-gray.png"],
+      ["hipe.png"],
+      ["black.png", "black-gray.png", "orange-black.png", "red-black.png", "skintone.png"],
+      ["PRIME+96.png"],
+      ["black.png", "blue.png", "red.png"],
+      ["gold.png", "red-white.png", "spooderman.png", "white.png"]
+    ];
+    const colorNames = [
+      ["Black", "Pink-Black", "Red-Black", "White-Gray"],
+      ["Black"],
+      ["Black", "Gray-Black", "Orange-Black", "Red-Black", "Ivory"],
+      ["White-Red"],
+      ["Black", "Blue", "Red"],
+      ["Gold", "Red-White", "Red with White strips", "White"]
+    ];
+  
+    function getCookie(name) {
+      const value = "; " + document.cookie;
+      const parts = value.split("; " + name + "=");
+      if (parts.length === 2) return parts.pop().split(';').shift();
+    }
+  
+    function setCookie(name, value, days = 7) {
+      const d = new Date();
+      d.setTime(d.getTime() + (days * 24 * 60 * 60 * 1000));
+      document.cookie = `${name}=${encodeURIComponent(value)}; expires=${d.toUTCString()}; path=/`;
+    }
+  
+    let cart = JSON.parse(decodeURIComponent(getCookie('cart') || "[]"));
+    const container = document.getElementById("cart-container");
+  
+    function renderCart() {
+      container.innerHTML = "";
+      let totalPrice = 0;
+  
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="empty-cart-message">
+            <h1>Your cart is empty</h1>
+          </div>
+        `;
+        document.getElementById("total-price").textContent = "";
+        return;
+      }
+  
+      cart.forEach((item, index) => {
+        const imgSrc = `pic/Product/p${item.indexItem}/${colorList[item.indexItem][item.indexColor]}`;
+        const colorName = colorNames[item.indexItem][item.indexColor];
+        const pricePerUnit = prices[item.indexItem];
+        const quantity = item.quantity || 1;
+        const itemTotal = pricePerUnit * quantity;
+        totalPrice += itemTotal;
+  
+        const div = document.createElement("div");
+        div.className = "cart-item";
+  
+        div.innerHTML = `
+          <img src="${imgSrc}" alt="Product">
+          <div class="cart-info">
+            <h2>Nike Air Max 90 - ${colorName}</h2>
+            <div class="quantity-control">
+              <button onclick="adjustQuantity(${index}, -1)">-</button>
+              <input type="number" id="qty-${index}" value="${quantity}" min="1" onchange="manualAdjust(${index})">
+              <button onclick="adjustQuantity(${index}, 1)">+</button>
+            </div>
+          </div>
+          <div class="cart-price">
+            $${pricePerUnit.toFixed(2)} x ${quantity} = $${itemTotal.toFixed(2)}
+          </div>
+        `;
+        container.appendChild(div);
+      });
+
+      // 👉 THÊM phần total + button ở cuối:
+      const totalBlock = document.createElement("div");
+      totalBlock.className = "cart-total";
+      totalBlock.innerHTML = `
+        <div id="total-price">Total: $${totalPrice.toFixed(2)}</div>
+        <button class="order-button">Place Order</button>
+      `;
+      container.appendChild(totalBlock);
+  
+      document.getElementById("total-price").innerHTML = `<h2>Total: $${totalPrice.toFixed(2)}</h2>`;
+    }
+  
+    function adjustQuantity(index, change) {
+      const input = document.getElementById(`qty-${index}`);
+      let current = parseInt(input.value);
+      if (!isNaN(current)) {
+        let newVal = current + change;
+        if (newVal <= 0) {
+          if (confirm("Do you want to remove this product from the cart?")) {
+            cart.splice(index, 1);
+          } else {
+            newVal = 1;
+          }
+        }
+        if (cart[index]) cart[index].quantity = newVal;
+        setCookie("cart", JSON.stringify(cart));
+        renderCart();
+      }
+    }
+  
+    function manualAdjust(index) {
+      const input = document.getElementById(`qty-${index}`);
+      let val = parseInt(input.value);
+      if (isNaN(val) || val < 1) val = 1;
+      cart[index].quantity = val;
+      setCookie("cart", JSON.stringify(cart));
+      renderCart();
+    }
+  
+    renderCart();
+  </script>
+
+
+  <script>
+    // Gán tổng giá trị sau khi render
+    const priceContainer = document.getElementById("total-price");
+    if (priceContainer && typeof totalPrice !== 'undefined') {
+      priceContainer.innerHTML = `<h2>Total: $${totalPrice.toFixed(2)}</h2>`;
+    }
+  </script>
+
+  <script>
+  document.addEventListener('click', function(event) {
+    if (event.target.classList.contains('order-button')) {
+      alert("Order placed, in a few minutes our service will contact you for verification");
+      // Xóa cookie cart
+      document.cookie = "cart=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+      // Xóa cart trên giao diện
+      cart = [];
+      renderCart();
+    }
+  });
+
+  const backButtonImg = document.getElementById('back-button-img');
+
+  backButtonImg.addEventListener('mouseenter', function() {
+    backButtonImg.src = 'pic/Product/arrow/arrow_hover.png';
+  });
+
+  backButtonImg.addEventListener('mouseleave', function() {
+    backButtonImg.src = 'pic/Product/arrow/arrow.png'; 
+  });
+  </script>
+
+    <script src="external-js-and-css/external-js.js"> </script>
+</body>
+</html>
+  

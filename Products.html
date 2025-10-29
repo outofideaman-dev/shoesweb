@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nike at home - homepage</title>
+  <link rel="stylesheet" href="external-js-and-css/styles.css">
+  <link rel="stylesheet" href="css/product-internal-css.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.6.5/lottie.min.js"></script>
+
+</head>
+
+
+<body>
+  <nav class="navbar">
+    <div class="navbar-menu">
+      <!-- Bên trái: menu icon -->
+      <div class="navbar-left">
+        <div class="menu-wrapper">
+          <div id="menu-icon" class="menu-icon"></div>
+          <div class="menu-dropdown">
+            <a href="Products.html">Products</a>
+            <a href="about-us.html">About us</a>
+            <a href="faq.html">FAQ</a>
+            <a href="recruit.html">Recruitment</a>
+          </div>
+        </div>
+
+        <div class="home-button">
+          <a href="home-page.html" class="home-button">
+            <img id="home-img" src="pic/Homepage/home.png" alt="home" >
+          </a>
+        </div>
+      </div>
+    
+      <!-- Ở giữa: logo -->
+      <div class="navbar-center">
+        <div class="nike-logo">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a6/Logo_NIKE.svg" alt="NIKE logo">
+        </div>
+      </div>
+    
+      <!-- Bên phải: login & cart -->
+      <div class="navbar-right">
+        <div class="cart-icon">
+          <a href="cart.html" class="cart-icon">
+            <img id="cart-img" src="pic/Homepage/shopping cart.png" alt="shopping cart" >
+          </a>
+        </div>
+
+        <div class="login-wrapper">
+          <div class="login-icon" onclick="toggleDropdown()">
+            <img id="login-img" src="pic/Homepage/bright pfp.png" alt="Acc" >
+          </div>  
+          <div class="login-dropdown">
+            <button onclick="window.location.href='login.html'">Login</button>
+            <button onclick="window.location.href='register.html'">Register</button>
+          </div>
+          <div class="user-info-dropdown">
+            <h1 id="user-display-username">Username: ---</h1>
+            <p id="user-display-fullname">Full name: ---</p>
+            <p id="user-display-phone">Phone number: ---</p>
+            <button onclick="logoutUser()">LOG OUT</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-title-bar">
+    <h1 class="page-title">PRODUCTS</h1>
+  </div>
+
+
+
+  <section class="product-grid">
+    <a href="detail-info/airm90-detail.html" class="product-card">
+      <img src="pic/Product/p0/black.png" alt="air max 90" class="product-img">
+      <div class="product-info">
+        <h3>Nike Air Max 90</h3>
+        <p class="product-sub">Women's Shoes<br>4 Colour</p>
+        <p class="product-price">130 $</p>
+      </div>
+    </div>
+
+    <a href="detail-info/hiper.html" class="product-card">
+      <img src="pic/Product/p1/hipe.png" alt="hiper" class="product-img">
+      <div class="product-info">
+        <h3>Nike x Hyperice Hyperboot</h3>
+        <p class="product-sub">Men's Shoes<br>1 Colour</p>
+        <p class="product-price">899 $</p>
+      </div>
+    </a>
+
+    <a href="detail-info/air4rm.html" class="product-card">
+      <img src="pic/Product/p2/black.png" alt="jd 4rm" class="product-img">
+      <div class="product-info">
+        <h3>Air Jordan 4 RM</h3>
+        <p class="product-sub">Men's Shoes<br>5 Colour</p>
+        <p class="product-price">130 $</p>
+      </div>
+    </a>
+
+    <a href="detail-info/lebong.html" class="product-card">
+      <img src="pic/Product/p3/PRIME+96.png" alt="le bong" class="product-img">
+      <div class="product-info">
+        <h3>LeBron XXI "Prime 96"</h3>
+        <p class="product-sub">Men's Shoes<br>1 Colour</p>
+        <p class="product-price">200 $</p>
+      </div>
+    </a>
+
+    <a href="detail-info/mpape.html" class="product-card">
+      <img src="pic/Product/p4/black.png" alt="m pape" class="product-img">
+      <div class="product-info">
+        <h3>Nike Mercurial Superfly 10 Elite "Kylian Mbappé"</h3>
+        <p class="product-sub">Men's Shoes<br>3 Colour</p>
+        <p class="product-price">285 $</p>
+      </div>
+    </a>
+
+    <a href="detail-info/p6k.html" class="product-card">
+      <img src="pic/Product/p5/white.png" alt="p6k" class="product-img">
+      <div class="product-info">
+        <h3>Nike Mercurial Superfly 10 Elite "Kylian Mbappé"</h3>
+        <p class="product-sub">Men's Shoes<br>4 Colour</p>
+        <p class="product-price">120 $</p>
+      </div>
+    </a>
+
+    
+
+  </section>
+
+  
+  <script src="external-js-and-css/external-js.js"> </script>
+</body>
+</html>
+
+
